@@ -1,0 +1,22 @@
+{
+  "Statement" : [
+    {
+      "Effect" : "Allow",
+      "Action" : "Update:Modify",
+      "Principal" : "*",
+      "Resource" : "*"
+    },
+    {
+      "Effect" : "Deny",
+      "Action" : "Update:Replace",
+      "Principal" : "*",
+      "Resource" : "LogicalResourceId/WebInstance"
+    },
+    {
+      "Effect" : "Deny",
+      "Action" : "Update:Replace",
+      "Principal" : "*",
+      "Resource" : "LogicalResourceId/DatabaseInstance"
+    }
+  ]
+}

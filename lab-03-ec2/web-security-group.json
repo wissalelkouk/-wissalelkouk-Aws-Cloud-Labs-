@@ -1,0 +1,48 @@
+{
+  "Description": "Security group for Le Café web servers",
+  "IpPermissions": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 80,
+      "ToPort": 80,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "HTTP access from anywhere"
+        }
+      ]
+    },
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 443,
+      "ToPort": 443,
+      "IpRanges": [
+        {
+          "CidrIp": "0.0.0.0/0",
+          "Description": "HTTPS access from anywhere"
+        }
+      ]
+    },
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 22,
+      "ToPort": 22,
+      "IpRanges": [
+        {
+          "CidrIp": "203.0.113.0/24",
+          "Description": "SSH access from office network"
+        }
+      ]
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "Name",
+      "Value": "lecafe-web-sg"
+    },
+    {
+      "Key": "Project",
+      "Value": "LeCafe"
+    }
+  ]
+}

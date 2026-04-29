@@ -1,0 +1,31 @@
+{
+  "DriftDetectionSettings": {
+    "DetectionMode": "RESOURCE_DRIFT_ONLY",
+    "ResourceTypeDetection": {
+      "AWS::S3::Bucket": {
+        "DetectionProperties": [
+          "VersioningConfiguration.Status",
+          "BucketEncryption.ServerSideEncryptionConfiguration"
+        ]
+      },
+      "AWS::EC2::Instance": {
+        "DetectionProperties": [
+          "InstanceType",
+          "ImageId",
+          "SecurityGroupIds"
+        ]
+      },
+      "AWS::IAM::Role": {
+        "DetectionProperties": [
+          "AssumeRolePolicyDocument",
+          "ManagedPolicyArns"
+        ]
+      }
+    },
+    "NotificationSettings": {
+      "DriftDetected": {
+        "SNSTopicArn": "arn:aws:sns:us-east-1:000000000000:lecafe-drift-alerts"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "eventType": "ORDER_CREATED",
+  "orderId": "ORD-001",
+  "customerId": "CUST-001",
+  "customerEmail": "customer001@example.com",
+  "items": [
+    {
+      "productId": "PROD-001",
+      "name": "Espresso",
+      "quantity": 2,
+      "price": 2.99,
+      "category": "coffee"
+    },
+    {
+      "productId": "PROD-002",
+      "name": "Croissant",
+      "quantity": 1,
+      "price": 2.50,
+      "category": "pastry"
+    }
+  ],
+  "totalAmount": 8.48,
+  "currency": "USD",
+  "paymentMethod": "credit_card",
+  "orderType": "pickup",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "estimatedReadyTime": "2024-01-15T10:45:00Z"
+}

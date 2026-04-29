@@ -1,0 +1,35 @@
+{
+  "Description": "Security group for Le Café database servers",
+  "IpPermissions": [
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 3306,
+      "ToPort": 3306,
+      "UserIdGroupPairs": [
+        {
+          "Description": "MySQL access from web servers"
+        }
+      ]
+    },
+    {
+      "IpProtocol": "tcp",
+      "FromPort": 5432,
+      "ToPort": 5432,
+      "UserIdGroupPairs": [
+        {
+          "Description": "PostgreSQL access from web servers"
+        }
+      ]
+    }
+  ],
+  "Tags": [
+    {
+      "Key": "Name",
+      "Value": "lecafe-db-sg"
+    },
+    {
+      "Key": "Project",
+      "Value": "LeCafe"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "ResourceProperties": {
+    "AWS::S3::Bucket": {
+      "Required": ["BucketName"],
+      "Optional": {
+        "VersioningConfiguration": {
+          "Status": ["Enabled", "Suspended"]
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": {
+            "ServerSideEncryptionByDefault": {
+              "SSEAlgorithm": ["AES256", "aws:kms"]
+            }
+          }
+        },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        }
+      }
+    },
+    "AWS::EC2::Instance": {
+      "Required": ["ImageId", "InstanceType"],
+      "Optional": {
+        "KeyName": "string",
+        "SecurityGroupIds": ["string"],
+        "IamInstanceProfile": "string",
+        "UserData": "string",
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "string",
+            "Ebs": {
+              "VolumeSize": "number",
+              "VolumeType": ["gp2", "io1", "st1", "sc1"],
+              "DeleteOnTermination": "boolean"
+            }
+          }
+        ]
+      }
+    },
+    "AWS::SQS::Queue": {
+      "Required": [],
+      "Optional": {
+        "QueueName": "string",
+        "VisibilityTimeout": "number",
+        "MessageRetentionPeriod": "number",
+        "MaximumMessageSize": "number",
+        "DelaySeconds": "number",
+        "ReceiveMessageWaitTimeSeconds": "number",
+        "RedrivePolicy": {
+          "deadLetterTargetArn": "string",
+          "maxReceiveCount": "number"
+        },
+        "FifoQueue": "boolean",
+        "ContentBasedDeduplication": "boolean"
+      }
+    },
+    "AWS::SNS::Topic": {
+      "Required": [],
+      "Optional": {
+        "TopicName": "string",
+        "DisplayName": "string",
+        "Subscription": [
+          {
+            "Protocol": ["sqs", "email", "sms", "http", "https"],
+            "Endpoint": "string"
+          }
+        ]
+      }
+    }
+  }
+}

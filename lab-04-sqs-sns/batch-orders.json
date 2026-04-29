@@ -1,0 +1,14 @@
+[
+  {
+    "Id": "msg-001",
+    "MessageBody": "{\"orderId\":\"ORD-003\",\"customerId\":\"CUST-003\",\"items\":[{\"productId\":\"PROD-001\",\"name\":\"Espresso\",\"quantity\":1,\"price\":2.99}],\"total\":2.99,\"timestamp\":\"2024-01-15T10:35:00Z\"}",
+    "MessageGroupId": "customer-CUST-003",
+    "MessageDeduplicationId": "order-ORD-003-1642248900"
+  },
+  {
+    "Id": "msg-002",
+    "MessageBody": "{\"orderId\":\"ORD-004\",\"customerId\":\"CUST-004\",\"items\":[{\"productId\":\"PROD-002\",\"name\":\"Croissant\",\"quantity\":2,\"price\":2.50}],\"total\":5.00,\"timestamp\":\"2024-01-15T10:36:00Z\"}",
+    "MessageGroupId": "customer-CUST-004",
+    "MessageDeduplicationId": "order-ORD-004-1642248960"
+  }
+]

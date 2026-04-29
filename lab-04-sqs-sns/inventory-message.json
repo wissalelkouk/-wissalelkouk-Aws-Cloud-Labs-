@@ -1,0 +1,14 @@
+{
+  "eventType": "STOCK_UPDATED",
+  "productId": "PROD-001",
+  "productName": "Espresso",
+  "category": "coffee",
+  "changeType": "DECREMENT",
+  "quantity": -2,
+  "previousStock": 100,
+  "newStock": 98,
+  "unit": "servings",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "reason": "ORDER_FULFILLMENT",
+  "orderId": "ORD-001"
+}

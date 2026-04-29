@@ -1,0 +1,78 @@
+{
+  "CostOptimizationSettings": {
+    "InstanceTypes": {
+      "dev": {
+        "WebServer": "t2.micro",
+        "Database": "t3.small",
+        "Reason": "Low cost for development environment"
+      },
+      "staging": {
+        "WebServer": "t2.small",
+        "Database": "t3.medium",
+        "Reason": "Balanced cost and performance for testing"
+      },
+      "prod": {
+        "WebServer": "t3.medium",
+        "Database": "t3.large",
+        "Reason": "Performance optimized for production"
+      }
+    },
+    "StorageSettings": {
+      "S3": {
+        "LifecycleRules": {
+          "Dev": {
+            "TransitionToIA": 60,
+            "TransitionToGlacier": 180,
+            "Expiration": 365
+          },
+          "Prod": {
+            "TransitionToIA": 30,
+            "TransitionToGlacier": 90,
+            "Expiration": 2555
+          }
+        }
+      },
+      "EBS": {
+        "DefaultVolumeType": "gp3",
+        "EnableEncryption": true,
+        "SnapshotRetention": {
+          "Dev": 7,
+          "Staging": 14,
+          "Prod": 30
+        }
+      }
+    },
+    "AutoScaling": {
+      "Policies": {
+        "WebServer": {
+          "MinCapacity": {
+            "Dev": 1,
+            "Staging": 2,
+            "Prod": 2
+          },
+          "MaxCapacity": {
+            "Dev": 2,
+            "Staging": 4,
+            "Prod": 10
+          },
+          "TargetCPU": 70
+        }
+      }
+    },
+    "Monitoring": {
+      "DetailedMonitoring": {
+        "Dev": false,
+        "Staging": true,
+        "Prod": true
+      },
+      "CloudWatchAlarms": {
+        "Enabled": true,
+        "Thresholds": {
+          "CPUUtilization": 80,
+          "MemoryUtilization": 85,
+          "DiskUtilization": 90
+        }
+      }
+    }
+  }
+}

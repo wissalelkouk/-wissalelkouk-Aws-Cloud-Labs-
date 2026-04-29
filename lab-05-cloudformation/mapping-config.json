@@ -1,0 +1,39 @@
+{
+  "RegionMap": {
+    "us-east-1": {
+      "AMI": "ami-0c02fb55956c7d316",
+      "AZ": "us-east-1a"
+    },
+    "us-west-2": {
+      "AMI": "ami-0c02fb55956c7d316",
+      "AZ": "us-west-2a"
+    },
+    "eu-west-1": {
+      "AMI": "ami-0c02fb55956c7d316",
+      "AZ": "eu-west-1a"
+    }
+  },
+  "EnvironmentConfig": {
+    "dev": {
+      "InstanceType": "t2.micro",
+      "MinInstances": 1,
+      "MaxInstances": 2,
+      "BucketPrefix": "lecafe-dev",
+      "EnableMonitoring": false
+    },
+    "staging": {
+      "InstanceType": "t2.small",
+      "MinInstances": 2,
+      "MaxInstances": 4,
+      "BucketPrefix": "lecafe-staging",
+      "EnableMonitoring": true
+    },
+    "prod": {
+      "InstanceType": "t3.medium",
+      "MinInstances": 2,
+      "MaxInstances": 10,
+      "BucketPrefix": "lecafe-prod",
+      "EnableMonitoring": true
+    }
+  }
+}

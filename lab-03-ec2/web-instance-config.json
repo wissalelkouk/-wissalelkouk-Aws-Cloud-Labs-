@@ -1,0 +1,37 @@
+{
+  "ImageId": "ami-0c02fb55956c7d316",
+  "InstanceType": "t2.micro",
+  "KeyName": "lecafe-keypair",
+  "MinCount": 1,
+  "MaxCount": 1,
+  "TagSpecifications": [
+    {
+      "ResourceType": "instance",
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "lecafe-web-01"
+        },
+        {
+          "Key": "Role",
+          "Value": "web-server"
+        },
+        {
+          "Key": "Project",
+          "Value": "LeCafe"
+        }
+      ]
+    }
+  ],
+  "UserData": "file://user-data/web-server-user-data.sh",
+  "BlockDeviceMappings": [
+    {
+      "DeviceName": "/dev/sdf",
+      "Ebs": {
+        "VolumeSize": 20,
+        "VolumeType": "gp2",
+        "DeleteOnTermination": false
+      }
+    }
+  ]
+}
